@@ -5,7 +5,6 @@ final class RaycastScriptInstallerTests: XCTestCase {
     func testCatalogMatchesTopLevelRaycastScripts() throws {
         let expectedFilenames: Set<String> = [
             "fan-auto.sh",
-            "fan-perf-off.sh",
             "fan-perf-on.sh",
             "fan-max.sh",
             "fan-rpm.sh",
@@ -16,7 +15,7 @@ final class RaycastScriptInstallerTests: XCTestCase {
             .deletingLastPathComponent()
             .deletingLastPathComponent()
 
-        XCTAssertEqual(RaycastScripts.all.count, 6)
+        XCTAssertEqual(RaycastScripts.all.count, 5)
         XCTAssertEqual(Set(RaycastScripts.all.map(\.filename)), expectedFilenames)
 
         for script in RaycastScripts.all {

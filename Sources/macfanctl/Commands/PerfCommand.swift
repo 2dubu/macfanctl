@@ -49,7 +49,12 @@ struct PerfOnCommand: ParsableCommand {
     func run() throws {
         try requireRoot("perf on")
         try FanControlConflict.check()
-        _ = try ChipTemperature(smc: SMC()).hottest()
+        let smc = try SMC()
+        _ = try ChipTemperature(smc: smc).hottest()
+        // The daemon yields to manual fans, so an earlier `set` or `max` would
+        // keep it idle. Turning it on is an explicit request to replace them.
+        try PerfDaemon.stop()
+        try PerfFans(smc: smc).releaseAll()
         try PerfDaemon.install(curve: options.curve)
         print("Auto performance on (\(Int(options.start))–\(Int(options.full))°C)")
     }
@@ -213,6 +218,15 @@ private func thermalStateName() -> String {
 /// so firmware resets are repaired and manual commands are respected.
 struct PerfFans {
     let smc: SMC
+
+    /// Returns every manual fan to macOS, whichever command set it.
+    func releaseAll() throws {
+        for index in 0..<Int(try smc.read(.fanCount).ui8 ?? 0)
+        where try smc.read(smc.resolveModeKey(forFan: index)).ui8 == 1 {
+            try smc.restoreFanAuto(index: index)
+        }
+        try smc.resetFanTestUnlock()
+    }
 
     /// Returns the indices of fans held by another manual command.
     @discardableResult

@@ -60,7 +60,7 @@ sudo macfanctl set 3500              # set all fans to 3500 RPM
 sudo macfanctl set 3500 --fan 0      # set fan 0 only
 sudo macfanctl max                   # set all fans to their hardware maximum (per F%dMx)
 sudo macfanctl max --fan 0           # set fan 0 only to max
-sudo macfanctl auto                  # release all fans to system control
+sudo macfanctl auto                  # release all fans to system control, and turn perf off
 sudo macfanctl auto --fan 0          # release fan 0 only
 
 sudo macfanctl perf on              # speed fans up early when the chip is hot, in the background
@@ -84,7 +84,8 @@ Without `macfanctl setup`, every write command will prompt for password. With it
 `perf` favors sustained performance over noise by following an early, aggressive fan curve. macOS keeps control while the chip is cool. Once the hottest CPU core or die sensor stays at 50°C for about 5 seconds, the curve runs fans at 60% of maximum or more, reaching maximum at 63°C. That is deliberately earlier than most fan tools. Speeds rise quickly and fall slowly, and macOS gets the fans back after 3 minutes below 45°C. Change the range with `--start` and `--full`, for example `sudo macfanctl perf on --start 65 --full 85`.
 
 - `perf on` installs a LaunchDaemon that also starts after a reboot. It runs its own root-owned copy of the binary, so run `perf on` again after upgrading.
-- `set` and `max` take priority. The curve leaves those fans alone until `macfanctl auto`, then resumes. To turn it off, use `perf off`.
+- `auto` turns it off, the same as `perf off`.
+- `set` and `max` take priority. The curve leaves those fans alone until you run `perf on` again or release them with `auto --fan N`.
 - To recognize its own fans after a crash, the curve uses targets 1 RPM below a multiple of 100 or below the maximum. Avoid values such as `set 4499` while it is on.
 - Fans return to macOS if temperatures cannot be read, Macs Fan Control is running, or the curve exits.
 - Decisions, temperatures, and the macOS thermal state are logged to `/var/log/macfanctl-perf.log`.
@@ -98,7 +99,7 @@ Optional [Raycast](https://www.raycast.com/) Script Commands for one-keystroke f
 - `fan-auto.sh` — release all fans to system control (`macfanctl auto`)
 - `fan-max.sh` — push all fans to hardware maximum (`macfanctl max`)
 - `fan-rpm.sh` — set all fans to a specific RPM (prompts for an RPM argument)
-- `fan-perf-on.sh` / `fan-perf-off.sh` — turn auto performance on or off
+- `fan-perf-on.sh` — turn auto performance on (`macfanctl perf on`); `fan-auto.sh` turns it off
 - `fan-status.sh` — show current fan state (RPM, min, max, target) via `macfanctl list`
 
 ### Install

@@ -26,6 +26,10 @@ enum PerfDaemon {
         (try? launchctl(["print", "system/\(label)"]).status) == 0
     }
 
+    static var isInstalled: Bool {
+        FileManager.default.fileExists(atPath: plistPath) || isLoaded
+    }
+
     static func plist(curve: FanCurve) -> [String: Any] {
         [
             "Label": label,
@@ -67,7 +71,7 @@ enum PerfDaemon {
         }
     }
 
-    private static func stop() throws {
+    static func stop() throws {
         guard isLoaded else { return }
         // bootout can report "in progress" while the job shuts down cleanly.
         _ = try launchctl(["bootout", "system/\(label)"])
