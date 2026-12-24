@@ -12,6 +12,7 @@ struct MacFanCtl: ParsableCommand {
             SetCommand.self,
             MaxCommand.self,
             AutoCommand.self,
+            PerfCommand.self,
             SetupCommand.self,
             RaycastCommand.self,
         ]

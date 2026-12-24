@@ -92,5 +92,47 @@ enum RaycastScripts {
             exec sudo "$(command -v macfanctl)" auto\n
             """
         ),
+        RaycastScript(
+            filename: "fan-perf-on.sh",
+            contents: """
+            #!/bin/bash
+
+            # Required parameters:
+            # @raycast.schemaVersion 1
+            # @raycast.title Auto performance on
+            # @raycast.mode compact
+
+            # Optional parameters:
+            # @raycast.icon 🔥
+            # @raycast.packageName Fan
+
+            # Documentation:
+            # @raycast.author Geonwoo Lee
+            # @raycast.authorURL https://github.com/2dubu
+
+            exec sudo "$(command -v macfanctl)" perf on\n
+            """
+        ),
+        RaycastScript(
+            filename: "fan-perf-off.sh",
+            contents: """
+            #!/bin/bash
+
+            # Required parameters:
+            # @raycast.schemaVersion 1
+            # @raycast.title Auto performance off
+            # @raycast.mode compact
+
+            # Optional parameters:
+            # @raycast.icon ❄️
+            # @raycast.packageName Fan
+
+            # Documentation:
+            # @raycast.author Geonwoo Lee
+            # @raycast.authorURL https://github.com/2dubu
+
+            exec sudo "$(command -v macfanctl)" perf off\n
+            """
+        ),
     ]
 }

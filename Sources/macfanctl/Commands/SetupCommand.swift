@@ -83,7 +83,7 @@ struct SetupCommand: ParsableCommand {
         }
     }
 
-    private static func executablePath() -> String {
+    static func executablePath() -> String {
         var size: UInt32 = 0
         _NSGetExecutablePath(nil, &size)
         var buf = [UInt8](repeating: 0, count: Int(size))
