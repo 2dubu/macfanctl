@@ -1,12 +1,14 @@
 PREFIX     ?= /usr/local
 BIN         = macfanctl
-BUILD_DIR   = .build/apple/Products/Release
+SWIFT_BUILD = swift build -c release --arch arm64 --arch x86_64
+# The output directory differs between Swift versions, so ask SwiftPM.
+BUILD_DIR   = $(shell $(SWIFT_BUILD) --show-bin-path 2>/dev/null)
 BUILD       = $(BUILD_DIR)/$(BIN)
 
 .PHONY: build test sign install uninstall setup raycast_setup clean run-list
 
 build:
-	swift build -c release --arch arm64 --arch x86_64
+	$(SWIFT_BUILD)
 
 test:
 	swift test
@@ -26,6 +28,7 @@ raycast_setup:
 	$(PREFIX)/bin/$(BIN) raycast setup
 
 uninstall:
+	-sudo $(PREFIX)/bin/$(BIN) perf off 2>/dev/null
 	-sudo $(PREFIX)/bin/$(BIN) setup --uninstall 2>/dev/null
 	sudo rm -f $(PREFIX)/bin/$(BIN)
 

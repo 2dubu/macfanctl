@@ -40,7 +40,7 @@ Quit Macs Fan Control normally before setting a manual RPM. Keep it closed while
 - The 2026-09-09 energy-mode trials had inconsistent results. The later experiment above records the missing-unlock state and compares it with an enabled unlock; an energy-mode change alone is not a complete explanation for every reset.
 - The original intermittent resets happened before a writer-specific diagnostic log was available. The confirmed startup conflict does not identify every earlier reset. Sleep/wake behavior was not reproduced in this investigation.
 
-No persistent daemon or periodic RPM rewriting is added. Such a process would not establish the cause and could compete with the other controller.
+No persistent daemon or periodic RPM rewriting is added to work around these resets. (The later, opt-in `perf` command is a temperature controller, not a fix for them.) Such a process would not establish the cause and could compete with the other controller.
 
 ## Capture the next transition
 
