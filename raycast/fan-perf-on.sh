@@ -2,7 +2,7 @@
 
 # Required parameters:
 # @raycast.schemaVersion 1
-# @raycast.title Auto performance on
+# @raycast.title Set fans performance
 # @raycast.mode compact
 
 # Optional parameters:
